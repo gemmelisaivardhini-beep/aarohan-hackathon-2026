@@ -1,0 +1,115 @@
+name: asr-${ATLAS_MODE:-evaluation}
+x-app: &app
+  build: .
+  environment: &env
+    ATLAS_MODE: ${ATLAS_MODE:-evaluation}
+    DATABASE_URL: postgresql+psycopg://atlas:${DB_PASSWORD:?required}@db:5432/atlas
+    AWS_ACCESS_KEY_ID: ${STORE_KEY:?required}
+    AWS_SECRET_ACCESS_KEY: ${STORE_SECRET:?required}
+    S3_ENDPOINT: http://objects:9000
+    S3_BUCKET: asr-${ATLAS_MODE:-evaluation}
+    INPUT_DIR: /sources
+    MODEL: ${MODEL:-qwen2.5vl:7b}
+    MODEL_SHA: ${MODEL_SHA:-}
+    PRIVATE_TILES: ${PRIVATE_TILES:-}
+    TILE_CREDIT: ${TILE_CREDIT:-}
+    GPS_RADIUS: ${GPS_RADIUS:-75}
+    GPS_ACCURACY: ${GPS_ACCURACY:-30}
+    CHAINAGE_RADIUS: ${CHAINAGE_RADIUS:-40}
+    REVIEW_DAYS: ${REVIEW_DAYS:-2}
+    FIX_MS: ${FIX_MS:-30000}
+  restart: unless-stopped
+  networks: [private]
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+      POSTGRES_DB: atlas
+    volumes: [pg:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  objects:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    restart: unless-stopped
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${STORE_KEY:?required}
+      MINIO_ROOT_PASSWORD: ${STORE_SECRET:?required}
+    volumes: [photos:/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 8s
+      timeout: 5s
+      retries: 15
+  init:
+    <<: *app
+    command: python -m server.init
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+      objects: {condition: service_healthy}
+  api:
+    <<: *app
+    volumes:
+      - type: bind
+        source: ${SOURCE_DIR:?required}
+        target: /sources
+        read_only: true
+      - snapshots:/snapshots
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as r; r.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+  worker:
+    <<: *app
+    command: python -m server.vision
+    environment:
+      <<: *env
+      ALLOW_LOCAL_VISION: ${ALLOW_LOCAL_VISION:-no}
+      OLLAMA_HOST: 127.0.0.1:11434
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","python","-c","from server.db import *; assert Session().get(Control,'worker').info['at']>(now()-timedelta(minutes=6)).isoformat()"]
+      interval: 60s
+      timeout: 15s
+      retries: 2
+  ollama:
+    profiles: [vision]
+    image: ollama/ollama:0.11.7
+    network_mode: service:worker
+    environment:
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+    volumes: [weights:/root/.ollama]
+    restart: unless-stopped
+  gateway:
+    image: caddy:2.10.0-alpine
+    environment:
+      HOST_NAME: ${HOST_NAME:?required}
+    ports: ["${BIND_IP:-127.0.0.1}:443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro","tls:/data"]
+    networks: [private,edge]
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+networks:
+  private: {internal: true}
+  edge: {}
+volumes:
+  pg: {}
+  photos: {}
+  tls: {}
+  snapshots: {}
+  weights: {}

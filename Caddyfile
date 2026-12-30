@@ -1,0 +1,12 @@
+{$HOST_NAME} {
+  tls internal
+  request_body {
+    max_size 550KB
+  }
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self' blob:; frame-ancestors 'none'; object-src 'none'"
+  }
+  reverse_proxy api:8000
+}

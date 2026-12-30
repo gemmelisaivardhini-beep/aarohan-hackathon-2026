@@ -1,0 +1,1334 @@
+{
+  "$defs": {
+    "Access": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "access",
+          "title": "Kind",
+          "type": "string"
+        },
+        "site": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Site",
+          "type": "string"
+        },
+        "village": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Village"
+        },
+        "households": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Households"
+        },
+        "access": {
+          "enum": [
+            "unknown",
+            "suspected",
+            "unconnected",
+            "connected"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "doli": {
+          "enum": [
+            "unknown",
+            "suspected",
+            "confirmed",
+            "ruled out"
+          ],
+          "title": "Doli",
+          "type": "string"
+        },
+        "motorable_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motorable Point"
+        },
+        "gap_km": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gap Km"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "site",
+        "access",
+        "doli"
+      ],
+      "title": "Access",
+      "type": "object"
+    },
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "payment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "bill": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Bill",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Amount"
+        },
+        "posted": {
+          "title": "Posted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "bill",
+        "id",
+        "amount",
+        "posted"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "device",
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "approved": {
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "id",
+        "approved"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "asset",
+            "habitation"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "mandal": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mandal",
+          "type": "string"
+        },
+        "gp": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Gp",
+          "type": "string"
+        },
+        "department": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Department"
+        },
+        "category": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "parent_scheme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Scheme"
+        },
+        "capacity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capacity"
+        },
+        "length": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length"
+        },
+        "chainage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chainage"
+        },
+        "operational": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operational"
+        },
+        "geom": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geom"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "id",
+        "name",
+        "mandal",
+        "gp",
+        "category"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "bill",
+          "title": "Kind",
+          "type": "string"
+        },
+        "work": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Work",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "claim": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Claim"
+        },
+        "status": {
+          "enum": [
+            "claimed",
+            "certified",
+            "returned"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "certified": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Certified"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net"
+        },
+        "desk": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Desk",
+          "type": "string"
+        },
+        "delay": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delay"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "work",
+        "id",
+        "claim",
+        "status",
+        "desk"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Crosswalk": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "crosswalk",
+          "title": "Kind",
+          "type": "string"
+        },
+        "site": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Site",
+          "type": "string"
+        },
+        "placemark": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Placemark",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "site",
+        "placemark"
+      ],
+      "title": "Crosswalk",
+      "type": "object"
+    },
+    "Return": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "return",
+          "title": "Kind",
+          "type": "string"
+        },
+        "department": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Department",
+          "type": "string"
+        },
+        "mandal": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mandal",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "missing",
+            "nil",
+            "received",
+            "incomplete"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "department",
+        "mandal",
+        "state"
+      ],
+      "title": "Return",
+      "type": "object"
+    },
+    "Staff": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "assignment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "site": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Site",
+          "type": "string"
+        },
+        "login": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Login"
+        },
+        "name": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "EA",
+            "AE",
+            "AEE",
+            "DEE",
+            "EE",
+            "EE Tribal Welfare",
+            "Contractor"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "pattern": "^\\+?[1-9][0-9]{7,14}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "site",
+        "name",
+        "role"
+      ],
+      "title": "Staff",
+      "type": "object"
+    },
+    "View": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Component",
+          "type": "string"
+        },
+        "viewpoint": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Viewpoint",
+          "type": "string"
+        },
+        "overview": {
+          "title": "Overview",
+          "type": "boolean"
+        },
+        "chainage_m": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chainage M"
+        },
+        "hint": {
+          "default": "",
+          "title": "Hint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "viewpoint",
+        "overview"
+      ],
+      "title": "View",
+      "type": "object"
+    },
+    "Work": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "approved_reference": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Approved Reference",
+          "type": "string"
+        },
+        "effective": {
+          "format": "date",
+          "title": "Effective",
+          "type": "string"
+        },
+        "kind": {
+          "const": "work",
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "road": {
+          "title": "Road",
+          "type": "boolean"
+        },
+        "mandal": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mandal",
+          "type": "string"
+        },
+        "gp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gp"
+        },
+        "department": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Department",
+          "type": "string"
+        },
+        "agency": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Agency",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ongoing",
+            "stalled",
+            "completed",
+            "planned",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/$defs/View"
+          },
+          "title": "Views",
+          "type": "array"
+        },
+        "geom": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geom"
+        },
+        "scheme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scheme"
+        },
+        "grant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grant"
+        },
+        "financial_year": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Financial Year"
+        },
+        "sanction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sanction"
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost"
+        },
+        "revised_cost": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revised Cost"
+        },
+        "revision_ref": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Ref"
+        },
+        "tender": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tender"
+        },
+        "agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agreement"
+        },
+        "agreement_value": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agreement Value"
+        },
+        "departmental": {
+          "default": false,
+          "title": "Departmental",
+          "type": "boolean"
+        },
+        "award": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Award"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "extension": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension"
+        },
+        "extension_ref": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension Ref"
+        },
+        "forecast": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forecast"
+        },
+        "completion": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completion"
+        },
+        "expected_handover": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Handover"
+        },
+        "handover": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handover"
+        },
+        "recipient": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient"
+        },
+        "proof": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proof"
+        },
+        "operational": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operational"
+        },
+        "blocker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocker"
+        },
+        "capacity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capacity"
+        },
+        "length": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length"
+        },
+        "released": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released"
+        },
+        "expenditure": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expenditure"
+        },
+        "financial_basis": {
+          "default": false,
+          "title": "Financial Basis",
+          "type": "boolean"
+        },
+        "milestones": {
+          "default": [],
+          "items": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Milestones",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "approved_reference",
+        "effective",
+        "kind",
+        "id",
+        "name",
+        "category",
+        "road",
+        "mandal",
+        "department",
+        "agency",
+        "status",
+        "links",
+        "views"
+      ],
+      "title": "Work",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "access": "#/$defs/Access",
+      "asset": "#/$defs/Asset",
+      "assignment": "#/$defs/Staff",
+      "bill": "#/$defs/Claim",
+      "crosswalk": "#/$defs/Crosswalk",
+      "device": "#/$defs/Approval",
+      "habitation": "#/$defs/Asset",
+      "payment": "#/$defs/Allocation",
+      "return": "#/$defs/Return",
+      "work": "#/$defs/Work"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Work"
+    },
+    {
+      "$ref": "#/$defs/Access"
+    },
+    {
+      "$ref": "#/$defs/Asset"
+    },
+    {
+      "$ref": "#/$defs/Staff"
+    },
+    {
+      "$ref": "#/$defs/Claim"
+    },
+    {
+      "$ref": "#/$defs/Allocation"
+    },
+    {
+      "$ref": "#/$defs/Return"
+    },
+    {
+      "$ref": "#/$defs/Crosswalk"
+    },
+    {
+      "$ref": "#/$defs/Approval"
+    }
+  ]
+}

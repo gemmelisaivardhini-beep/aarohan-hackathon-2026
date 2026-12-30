@@ -1,0 +1,3 @@
+ALTER TABLE site ADD COLUMN IF NOT EXISTS shape geometry(Geometry,4326)
+ GENERATED ALWAYS AS (ST_Force2D(ST_SetSRID(ST_GeomFromGeoJSON(geom::text),4326))) STORED;
+CREATE INDEX IF NOT EXISTS site_shape ON site USING GIST(shape);

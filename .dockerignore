@@ -1,0 +1,12 @@
+**
+!src/
+!src/**
+!server/
+!server/**
+!package*.json
+!index.html
+!vite.config.js
+!tsconfig.json
+!requirements.txt
+**/__pycache__
+**/*.pyc

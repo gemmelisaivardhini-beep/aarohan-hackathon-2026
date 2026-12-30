@@ -1,0 +1,11 @@
+{
+  "appId": "in.asr.atlas",
+  "appName": "ASR Atlas",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
